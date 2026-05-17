@@ -1,338 +1,283 @@
-/**
- * PowerGym Website - Main JavaScript
- * Clean, modular, and optimized code
- */
-
-// ============================================
-// CONSTANTS & CONFIG
-// ============================================
 const CONFIG = {
-    ANIMATION_DURATION: 800,
-    SCROLL_OFFSET: 100,
-    FORM_SUBMIT_DELAY: 2000,
-    SCROLL_TOP_THRESHOLD: 500,
-    HEADER_SCROLL_THRESHOLD: 100
+    animationDuration: 720,
+    scrollOffset: 90,
+    formSubmitDelay: 900,
+    scrollTopThreshold: 520,
+    headerScrollThreshold: 36
 };
 
 const SELECTORS = {
-    header: '.header',
     hamburger: '.hamburger',
     navMenu: '.nav-menu',
     navLinks: '.nav-menu a',
-    ctaButtons: '.cta-btn, .hero-cta, .pricing-btn',
+    overlay: '.mobile-overlay',
     contactForm: '.contact-form form',
     contactSection: '#contact',
-    heroImage: '.hero-bg img'
+    clubTiers: '.club-tier'
 };
 
-// ============================================
-// UTILITY FUNCTIONS
-// ============================================
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const scrollToElement = (element, offset = 0) => {
-    const targetPosition = element.offsetTop - offset;
-    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+    const targetPosition = element.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({
+        top: Math.max(targetPosition, 0),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
 };
 
 const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-const validatePhone = (phone) => /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,9}$/.test(phone.replace(/\s/g, ''));
+const validatePhone = (phone) => /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,12}$/.test(phone.replace(/\s/g, ''));
 
-// ============================================
-// INITIALIZATION
-// ============================================
 const initAOS = () => {
-    AOS.init({
-        duration: CONFIG.ANIMATION_DURATION,
-        easing: 'ease-in-out',
+    if (!window.AOS) return;
+
+    window.AOS.init({
+        duration: CONFIG.animationDuration,
+        easing: 'ease-out-cubic',
         once: true,
-        offset: CONFIG.SCROLL_OFFSET,
-        disable: false
+        offset: CONFIG.scrollOffset,
+        disable: prefersReducedMotion
     });
 };
 
-// ============================================
-// NAVIGATION
-// ============================================
 const initNavigation = () => {
     const hamburger = $(SELECTORS.hamburger);
     const navMenu = $(SELECTORS.navMenu);
-    const overlay = $('.mobile-overlay');
-    
+    const overlay = $(SELECTORS.overlay);
+
     if (!hamburger || !navMenu) return;
 
-    // Toggle mobile menu
-    const toggleMenu = () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        if (overlay) overlay.classList.toggle('active');
-        
-        // Prevent body scroll when menu is open
-        if (navMenu.classList.contains('active')) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
+    const setMenuState = (isOpen) => {
+        hamburger.classList.toggle('active', isOpen);
+        navMenu.classList.toggle('active', isOpen);
+        overlay?.classList.toggle('active', isOpen);
+        document.body.classList.toggle('menu-open', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     };
 
-    hamburger.addEventListener('click', toggleMenu);
-
-    // Close menu on link click
-    $$(SELECTORS.navLinks).forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            if (overlay) overlay.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+    hamburger.addEventListener('click', () => {
+        setMenuState(!navMenu.classList.contains('active'));
     });
-    
-    // Close menu when clicking overlay
-    if (overlay) {
-        overlay.addEventListener('click', toggleMenu);
-    }
+
+    overlay?.addEventListener('click', () => setMenuState(false));
+
+    $$(SELECTORS.navLinks).forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+    });
+
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenuState(false);
+    });
 };
 
 const initSmoothScroll = () => {
-    $$('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = $(this.getAttribute('href'));
-            if (target) {
-                const headerHeight = $(SELECTORS.header)?.offsetHeight || 0;
-                scrollToElement(target, headerHeight);
-            }
+    $$('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+
+            const target = $(href);
+            if (!target) return;
+
+            event.preventDefault();
+            scrollToElement(target, 18);
         });
     });
 };
 
-// ============================================
-// HEADER EFFECTS
-// ============================================
-const initHeaderScroll = () => {
-    const header = $(SELECTORS.header);
-    if (!header) return;
-
-    let lastScroll = 0;
-    
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
-        
-        if (currentScroll > CONFIG.HEADER_SCROLL_THRESHOLD) {
-            header.style.background = 'rgba(0, 0, 0, 0.98)';
-        } else {
-            header.style.background = 'rgba(0, 0, 0, 0.95)';
-        }
-        
-        lastScroll = currentScroll;
-    }, { passive: true });
-};
-
-// ============================================
-// PARALLAX EFFECT
-// ============================================
-const initParallax = () => {
-    const heroImage = $(SELECTORS.heroImage);
-    if (!heroImage) return;
-
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        if (scrolled < window.innerHeight) {
-            heroImage.style.transform = `translateY(${scrolled * 0.5}px)`;
-        }
-    }, { passive: true });
-};
-
-// ============================================
-// CTA BUTTONS
-// ============================================
-const initCTAButtons = () => {
-    $$(SELECTORS.ctaButtons).forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const contactSection = $(SELECTORS.contactSection);
-            
-            if (contactSection) {
-                const headerHeight = $(SELECTORS.header)?.offsetHeight || 0;
-                scrollToElement(contactSection, headerHeight);
-                
-                setTimeout(() => {
-                    const firstInput = $(`${SELECTORS.contactForm} input`);
-                    firstInput?.focus();
-                }, 800);
-            }
-        });
+const showToast = (message) => {
+    const toast = document.createElement('div');
+    toast.textContent = message;
+    toast.setAttribute('role', 'status');
+    Object.assign(toast.style, {
+        position: 'fixed',
+        left: '50%',
+        bottom: '24px',
+        zIndex: '1200',
+        maxWidth: 'min(420px, calc(100% - 32px))',
+        padding: '13px 18px',
+        border: '1.5px solid #202020',
+        borderRadius: '999px',
+        background: '#f2f2f0',
+        color: '#202020',
+        boxShadow: '0 18px 55px rgba(0,0,0,0.18)',
+        transform: 'translate(-50%, 12px)',
+        opacity: '0',
+        transition: 'opacity 220ms ease, transform 220ms ease',
+        textAlign: 'center',
+        fontWeight: '900',
+        textTransform: 'uppercase',
+        fontSize: '0.76rem'
     });
+
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => {
+        toast.style.opacity = '1';
+        toast.style.transform = 'translate(-50%, 0)';
+    });
+
+    window.setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, 12px)';
+        window.setTimeout(() => toast.remove(), 240);
+    }, 3000);
 };
 
-// ============================================
-// FORM HANDLING
-// ============================================
 const initContactForm = () => {
     const form = $(SELECTORS.contactForm);
     if (!form) return;
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const name = form.querySelector('input[type="text"]').value.trim();
-        const phone = form.querySelector('input[type="tel"]').value.trim();
-        const email = form.querySelector('input[type="email"]').value.trim();
-        const submitBtn = form.querySelector('.submit-btn');
-        
-        // Validation
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const name = $('input[name="name"]', form)?.value.trim() || '';
+        const phone = $('input[name="phone"]', form)?.value.trim() || '';
+        const email = $('input[name="email"]', form)?.value.trim() || '';
+        const submitButton = $('.submit-btn', form);
+
         if (!name || !phone) {
-            alert('Please fill in your name and phone number!');
+            showToast('Please fill in your name and phone number.');
             return;
         }
-        
+
         if (!validatePhone(phone)) {
-            alert('Invalid phone number!');
+            showToast('Please enter a valid phone number.');
             return;
         }
-        
+
         if (email && !validateEmail(email)) {
-            alert('Invalid email address!');
+            showToast('Please enter a valid email address.');
             return;
         }
-        
-        // Submit
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'SENDING...';
-        submitBtn.disabled = true;
-        
-        // Simulate API call (replace with actual endpoint)
-        setTimeout(() => {
-            alert('Thank you for signing up! We will contact you shortly.');
-            form.reset();
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-        }, CONFIG.FORM_SUBMIT_DELAY);
-    });
-};
 
-// ============================================
-// SCROLL TO TOP BUTTON
-// ============================================
-const initScrollToTop = () => {
-    const btn = document.createElement('button');
-    btn.innerHTML = '↑';
-    btn.className = 'scroll-top-btn';
-    btn.setAttribute('aria-label', 'Scroll to top');
-    
-    Object.assign(btn.style, {
-        position: 'fixed',
-        bottom: '30px',
-        right: '30px',
-        width: '50px',
-        height: '50px',
-        background: 'linear-gradient(135deg, #FFD700 0%, #FF6B35 100%)',
-        color: '#000',
-        border: 'none',
-        borderRadius: '50%',
-        fontSize: '20px',
-        fontWeight: 'bold',
-        cursor: 'pointer',
-        opacity: '0',
-        visibility: 'hidden',
-        transition: 'all 0.3s ease',
-        zIndex: '1000'
-    });
-    
-    document.body.appendChild(btn);
-    
-    // Show/hide on scroll
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > CONFIG.SCROLL_TOP_THRESHOLD) {
-            btn.style.opacity = '1';
-            btn.style.visibility = 'visible';
-        } else {
-            btn.style.opacity = '0';
-            btn.style.visibility = 'hidden';
+        const originalText = submitButton?.textContent || '';
+        if (submitButton) {
+            submitButton.textContent = 'Sending...';
+            submitButton.disabled = true;
         }
-    }, { passive: true });
-    
-    // Click handler
-    btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        window.setTimeout(() => {
+            showToast('Request sent. Noalos will contact you shortly.');
+            form.reset();
+            if (submitButton) {
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }
+        }, CONFIG.formSubmitDelay);
     });
-    
-    // Hover effect
-    btn.addEventListener('mouseenter', () => btn.style.transform = 'scale(1.1)');
-    btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
 };
 
-// ============================================
-// LAZY LOADING
-// ============================================
-const initLazyLoading = () => {
-    const images = $$('img[loading="lazy"]');
-    if (images.length === 0) return;
+const initScrollToTop = () => {
+    const button = document.createElement('button');
+    button.className = 'scroll-top-btn';
+    button.type = 'button';
+    button.textContent = 'Top';
+    button.setAttribute('aria-label', 'Scroll to top');
+    document.body.appendChild(button);
 
-    const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                
-                // Add error handling
-                img.addEventListener('error', function() {
-                    console.warn('Failed to load image:', this.src);
-                    this.style.display = 'block';
-                    this.style.background = 'var(--gray-dark)';
-                });
-                
-                // Add load success handler
-                img.addEventListener('load', function() {
-                    this.style.opacity = '1';
-                });
-                
-                imageObserver.unobserve(img);
+    const updateVisibility = () => {
+        button.classList.toggle('visible', window.scrollY > CONFIG.scrollTopThreshold);
+    };
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    button.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+};
+
+const initLazyImageFallbacks = () => {
+    $$('img').forEach((image) => {
+        image.addEventListener('error', () => {
+            image.style.background = '#d5d5d5';
+            image.style.minHeight = '220px';
+        }, { once: true });
+    });
+};
+
+const initPricingTiers = () => {
+    const tiers = $$(SELECTORS.clubTiers);
+    
+    tiers.forEach((tier, index) => {
+        const tierName = tier.querySelector('h3')?.textContent || `Plan ${index + 1}`;
+        
+        const details = document.createElement('div');
+        details.className = 'tier-details';
+        details.innerHTML = `
+            <div class="price">${tierName === 'Basic' ? '$29' : tierName === 'Premium' ? '$59' : '$99'}/mo</div>
+            <p>${tierName === 'Basic' ? 'Access to all equipment, group classes, and basic training support.' : tierName === 'Premium' ? 'Everything in Basic plus personal training sessions and nutrition guidance.' : 'All-access membership with unlimited PT, recovery services, and priority booking.'}</p>
+        `;
+        
+        tier.appendChild(details);
+        
+        tier.addEventListener('click', () => {
+            const isExpanded = tier.classList.contains('expanded');
+            
+            tiers.forEach(t => t.classList.remove('expanded'));
+            
+            if (!isExpanded) {
+                tier.classList.add('expanded');
             }
         });
     });
-
-    images.forEach(img => imageObserver.observe(img));
 };
 
-// ============================================
-// MAIN INITIALIZATION
-// ============================================
-const init = () => {
-    console.log('🚀 Initializing PowerGym website...');
+const initParallax = () => {
+    const hero = $('.hero-media');
+    if (!hero || prefersReducedMotion) return;
     
-    // Core features
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const heroRect = hero.getBoundingClientRect();
+        
+        if (heroRect.bottom > 0 && heroRect.top < window.innerHeight) {
+            const img = hero.querySelector('img');
+            if (img) {
+                const parallaxOffset = scrolled * 0.15;
+                img.style.transform = `translateY(${parallaxOffset}px) scale(1.08)`;
+            }
+        }
+    }, { passive: true });
+};
+
+const initVideoButton = () => {
+    const videoBtn = $('.video-meta button');
+    if (!videoBtn) return;
+    
+    videoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const originalText = videoBtn.textContent;
+        videoBtn.textContent = 'Pause';
+        videoBtn.style.background = 'var(--ink)';
+        videoBtn.style.color = 'var(--white)';
+        
+        showToast('Intro video is loading.');
+        
+        setTimeout(() => {
+            videoBtn.textContent = originalText;
+            videoBtn.style.background = 'var(--white)';
+            videoBtn.style.color = 'var(--ink)';
+        }, 2000);
+    });
+};
+
+const init = () => {
     initAOS();
     initNavigation();
     initSmoothScroll();
-    initHeaderScroll();
-    initParallax();
-    initCTAButtons();
     initContactForm();
     initScrollToTop();
-    initLazyLoading();
-    
-    // Check images
-    const allImages = $$('img');
-    console.log(`📸 Total images found: ${allImages.length}`);
-    
-    allImages.forEach((img, index) => {
-        if (img.complete) {
-            console.log(`✓ Image ${index + 1} already loaded:`, img.alt);
-        } else {
-            img.addEventListener('load', () => {
-                console.log(`✓ Image ${index + 1} loaded:`, img.alt);
-            });
-            img.addEventListener('error', () => {
-                console.error(`✗ Image ${index + 1} failed:`, img.alt, img.src);
-            });
-        }
-    });
-    
-    console.log('PowerGym website loaded successfully! 💪');
+    initLazyImageFallbacks();
+    initPricingTiers();
+    initParallax();
+    initVideoButton();
 };
 
-// Run on DOM ready
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
 } else {
