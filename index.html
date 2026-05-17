@@ -3,404 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PowerGym - Unleash Your Hidden Strength</title>
-    <meta name="description" content="Modern gym with European equipment, open 24/7, professional PT team. Sign up for a free trial today!">
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/anastase-maragos-7kEpUPB8vNk-unsplash.jpg" as="image" fetchpriority="high">
-    
-    <!-- Fonts -->
+    <title>Noalos - Gym Fitness Website</title>
+    <meta name="description" content="A bold editorial gym landing page for personal training, group fitness classes and performance memberships.">
+    <meta name="referrer" content="no-referrer">
+    <link rel="preload" href="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1500&q=85&fit=crop&auto=format" as="image" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
     <link rel="stylesheet" href="css/style.css">
-    
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <nav class="navbar">
-            <div class="container">
-                <div class="nav-brand">
-                    <span class="brand-name">POWER<span class="accent">GYM</span></span>
-                </div>
-                
-                <ul class="nav-menu">
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#pricing">Plans</a></li>
-                    <li><a href="#trainers">Trainers</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li class="mobile-cta"><a href="#contact" class="mobile-cta-link">JOIN NOW</a></li>
+    <div class="site-shell" id="top">
+        <header class="header">
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="#top" class="nav-brand" aria-label="Noalos home">Noalos</a>
+
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#trainings">Trainings</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contacts</a></li>
+                    <li class="mobile-cta"><a href="#contact" class="mobile-cta-link">Join today</a></li>
                 </ul>
-                
-                <button class="cta-btn">JOIN NOW</button>
-                
-                <div class="hamburger">
+
+                <a href="#contact" class="cta-btn desktop-cta">Join today</a>
+
+                <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
-            </div>
-        </nav>
-        <div class="mobile-overlay"></div>
-    </header>
+                </button>
+            </nav>
+            <div class="mobile-overlay" aria-hidden="true"></div>
+        </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg">
-            <img 
-                src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/anastase-maragos-7kEpUPB8vNk-unsplash.jpg" 
-                alt="Gym Hero"
-                loading="eager"
-                fetchpriority="high">
-            <div class="hero-overlay"></div>
-        </div>
-        
-        <div class="container">
-            <div class="hero-content" data-aos="fade-up">
-                <h1 class="hero-title">UNLEASH YOUR<br><span class="accent">HIDDEN STRENGTH</span></h1>
-                <p class="hero-subtitle">Transform your dreams into reality with modern equipment and professional trainers</p>
-                <button class="hero-cta">START FREE TRIAL</button>
-            </div>
-        </div>
-    </section>
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <p class="eyebrow" data-aos="fade-up">Achieve your fitness goals</p>
+                <h1 class="hero-title" id="hero-title" data-aos="fade-up" data-aos-delay="80">Find your<br>strength</h1>
 
-    <!-- Features Section -->
-    <section class="features" id="services">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">WHY CHOOSE POWERGYM?</h2>
-            
-            <div class="features-grid">
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="feature-icon">
-                        <span class="icon-text">💪</span>
+                <article class="hero-media" data-aos="zoom-in" data-aos-delay="150">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1500&q=85&fit=crop&auto=format" alt="Focused athlete training in a bright studio" loading="eager" fetchpriority="high" referrerpolicy="no-referrer">
+                    <div class="hero-media-copy">
+                        <h2>Inside<br>and out.</h2>
+                        <p>We are dedicated to helping you achieve your fitness goals and improve your overall health and well-being.</p>
                     </div>
-                    <h3>Modern Equipment</h3>
-                    <p>Imported equipment from Europe and USA, ensuring the best training quality</p>
-                </div>
-                
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="feature-icon">
-                        <span class="icon-text">🕐</span>
-                    </div>
-                    <h3>Open 24/7</h3>
-                    <p>Train anytime you want, fitting all work schedules and lifestyles</p>
-                </div>
-                
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="feature-icon">
-                        <span class="icon-text">🏋️</span>
-                    </div>
-                    <h3>Personal Trainers</h3>
-                    <p>Professional PT team providing personalized training programs for each individual</p>
-                </div>
-                
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="feature-icon">
-                        <span class="icon-text">🧖</span>
-                    </div>
-                    <h3>Sauna & Steam Room</h3>
-                    <p>Relax and recover after workouts with premium sauna facilities</p>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <div class="video-meta"><span>3 min</span><button type="button" aria-label="Play introduction video">Play</button></div>
+                </article>
+            </section>
 
-    <!-- Pricing Section -->
-    <section class="pricing" id="pricing">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">MEMBERSHIP PLANS</h2>
-            <p class="section-subtitle" data-aos="fade-up">Choose the plan that fits your needs</p>
-            
-            <div class="pricing-grid">
-                <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
-                    <h3>MONTHLY</h3>
-                    <div class="price">
-                        <span class="currency">$</span>
-                        <span class="amount">29</span>
-                        <span class="period">/month</span>
-                    </div>
-                    <ul class="features-list">
-                        <li>✓ Full equipment access</li>
-                        <li>✓ Group classes included</li>
-                        <li>✓ Personal locker</li>
-                        <li>✓ Free WiFi</li>
-                    </ul>
-                    <button class="pricing-btn">SELECT PLAN</button>
+            <section class="intro" id="about" data-aos="fade-up">
+                <div class="star" aria-hidden="true"></div>
+                <h2>Fitness should be<br>accessible to everyone.</h2>
+                <p>Whether you're a seasoned athlete or just starting out, we have a variety of equipment and classes to suit your needs. Our cardio machines, weight lifting equipment, and functional training areas provide a comprehensive workout experience.</p>
+                <a href="#contact" class="small-pill">Join today</a>
+            </section>
+
+            <section class="trainings" id="trainings">
+                <div class="section-row" data-aos="fade-up">
+                    <h2>Trainings</h2>
+                    <a href="#contact">See all <span>+</span></a>
                 </div>
-                
-                <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="200">
-                    <div class="popular-badge">MOST POPULAR</div>
-                    <h3>6 MONTHS</h3>
-                    <div class="price">
-                        <span class="currency">$</span>
-                        <span class="amount">149</span>
-                        <span class="period">/6 months</span>
-                    </div>
-                    <div class="save-badge">Save $25</div>
-                    <ul class="features-list">
-                        <li>✓ All monthly benefits</li>
-                        <li>✓ 2 free PT sessions</li>
-                        <li>✓ Regular fitness assessment</li>
-                        <li>✓ Nutrition consultation</li>
-                    </ul>
-                    <button class="pricing-btn">SELECT PLAN</button>
+
+                <div class="training-list">
+                    <article class="training-card" data-aos="fade-up" data-aos-delay="50">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=85&fit=crop&auto=format" alt="Personal training session" loading="lazy" referrerpolicy="no-referrer">
+                        <h3>Personal training</h3>
+                        <span aria-hidden="true">+</span>
+                    </article>
+                    <article class="training-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1571388208497-71bedc66e932?w=1200&q=85&fit=crop&auto=format" alt="Group fitness class" loading="lazy" referrerpolicy="no-referrer">
+                        <h3>Group fitness classes</h3>
+                        <span aria-hidden="true">+</span>
+                    </article>
+                    <article class="training-card" data-aos="fade-up" data-aos-delay="150">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=85&fit=crop&auto=format" alt="Functional training movement" loading="lazy" referrerpolicy="no-referrer">
+                        <h3>Functional training</h3>
+                        <span aria-hidden="true">+</span>
+                    </article>
                 </div>
-                
-                <div class="pricing-card" data-aos="fade-up" data-aos-delay="300">
-                    <h3>VIP</h3>
-                    <div class="price">
-                        <span class="currency">$</span>
-                        <span class="amount">59</span>
-                        <span class="period">/month</span>
-                    </div>
-                    <ul class="features-list">
-                        <li>✓ All 6-month benefits</li>
-                        <li>✓ Unlimited PT sessions</li>
-                        <li>✓ Sauna & massage</li>
-                        <li>✓ Free protein drinks</li>
-                    </ul>
-                    <button class="pricing-btn">SELECT PLAN</button>
-                </div>
-            </div>
+            </section>
+
+            <section class="club" id="pricing">
+                <p class="section-kicker">The club</p>
+                <div class="club-tier" data-aos="fade-up"><h3>Basic</h3><div class="star small" aria-hidden="true"></div><button type="button" aria-label="Open Basic plan">+</button></div>
+                <div class="club-tier" data-aos="fade-up"><h3>Premium</h3><div class="star small" aria-hidden="true"></div><button type="button" aria-label="Open Premium plan">+</button></div>
+                <div class="club-tier" data-aos="fade-up"><h3>Elite</h3><div class="star small" aria-hidden="true"></div><button type="button" aria-label="Open Elite plan">+</button></div>
+            </section>
+        </main>
+    </div>
+
+    <section class="dark-panel" id="testimonials">
+        <div class="dark-inner" data-aos="fade-up">
+            <div class="star light" aria-hidden="true"></div>
+            <h2>Your body is<br>your temple</h2>
+            <p>Whether you're a seasoned athlete or just starting out, we're a variety of equipment and classes to suit your needs. Our cardio machines, weight lifting equipment, and functional training areas provide a comprehensive workout experience.</p>
+            <a href="#contact" class="small-pill light-pill">Join today</a>
+        </div>
+        <div class="benefit-row" aria-label="Club benefits">
+            <span>Train better every single day</span>
+            <span>Great place to work out</span>
+            <span>Live the best experience</span>
+            <span>First step place for you</span>
         </div>
     </section>
 
-    <!-- Trainers Section -->
-    <section class="trainers" id="trainers">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">OUR EXPERT TRAINERS</h2>
-            <p class="section-subtitle" data-aos="fade-up">Professionals with years of experience</p>
-            
-            <div class="trainers-grid">
-                <div class="trainer-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="trainer-image">
-                        <img 
-                            src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/Trainer/mediamodifier-m6Hw3FybWPA-unsplash.jpg" 
-                            alt="Mike Johnson"
-                            loading="lazy">
-                    </div>
-                    <div class="trainer-info">
-                        <h3>Mike Johnson</h3>
-                        <p class="specialty">Bodybuilding Expert</p>
-                        <p class="experience">8 years experience</p>
-                        <p class="motto">"No limits, only challenges"</p>
-                    </div>
-                </div>
-                
-                <div class="trainer-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="trainer-image">
-                        <img 
-                            src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/Trainer/big-dodzy-_ASiToF-faI-unsplash.jpg" 
-                            alt="Sarah Williams"
-                            loading="lazy">
-                    </div>
-                    <div class="trainer-info">
-                        <h3>Sarah Williams</h3>
-                        <p class="specialty">Yoga & Pilates</p>
-                        <p class="experience">6 years experience</p>
-                        <p class="motto">"Balance body, balance mind"</p>
-                    </div>
-                </div>
-                
-                <div class="trainer-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="trainer-image">
-                        <img 
-                            src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/Trainer/george-dagerotip-mYaf3lj2Vs8-unsplash.jpg" 
-                            alt="David Chen"
-                            loading="lazy">
-                    </div>
-                    <div class="trainer-info">
-                        <h3>David Chen</h3>
-                        <p class="specialty">CrossFit & HIIT</p>
-                        <p class="experience">5 years experience</p>
-                        <p class="motto">"Pain today, strength tomorrow"</p>
-                    </div>
-                </div>
-                
-                <div class="trainer-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="trainer-image">
-                        <img 
-                            src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/Trainer/timothy-yiadom-6nvQoVsiPI4-unsplash.jpg" 
-                            alt="Jessica Martinez"
-                            loading="lazy">
-                    </div>
-                    <div class="trainer-info">
-                        <h3>Jessica Martinez</h3>
-                        <p class="specialty">Powerlifting</p>
-                        <p class="experience">10 years experience</p>
-                        <p class="motto">"Strength comes from will"</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="gallery">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">OUR GYM IN ACTION</h2>
-            <p class="section-subtitle" data-aos="fade-up">See our members pushing their limits</p>
-            
-            <div class="gallery-grid">
-                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
-                    <img 
-                        src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/ambitious-studio-rick-barrett-1RNQ11ZODJM-unsplash.jpg" 
-                        alt="Modern gym equipment"
-                        loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>Modern Equipment</h3>
-                    </div>
-                </div>
-                
-                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
-                    <img 
-                        src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/humphrey-m-LOA2mTj1vhc-unsplash.jpg" 
-                        alt="Cardio zone"
-                        loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>Cardio Zone</h3>
-                    </div>
-                </div>
-                
-                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
-                    <img 
-                        src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/sven-mieke-MsCgmHuirDo-unsplash.jpg" 
-                        alt="Free weights area"
-                        loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>Free Weights Area</h3>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">WHAT OUR MEMBERS SAY</h2>
-            
-            <div class="testimonials-slider" data-aos="fade-up">
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>"After 6 months at PowerGym, I lost 33 lbs and achieved my dream body. The PT team is incredibly professional!"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img 
-                            src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/scott-webb-U5kQvbQWoG0-unsplash.jpg" 
-                            alt="Emily Johnson"
-                            loading="lazy">
-                        <div class="author-info">
-                            <h4>Emily Johnson</h4>
-                            <span>28 years old - Accountant</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>"Modern equipment, spacious environment. The 24/7 access is perfect for my work schedule."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img 
-                            src="https://hzdxzgvorpzkmohpnsog.supabase.co/storage/v1/object/public/landinggym/sour-moha-_cUZkx0wTyM-unsplash.jpg" 
-                            alt="Robert Smith"
-                            loading="lazy">
-                        <div class="author-info">
-                            <h4>Robert Smith</h4>
-                            <span>35 years old - Engineer</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
     <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">GET IN TOUCH</h2>
-            
-            <div class="contact-content">
-                <div class="contact-form" data-aos="fade-right">
-                    <h3>Sign up for a free trial</h3>
-                    <form>
-                        <input type="text" placeholder="Full Name *" required>
-                        <input type="tel" placeholder="Phone Number *" required>
-                        <input type="email" placeholder="Email">
-                        <textarea placeholder="Message"></textarea>
-                        <button type="submit" class="submit-btn">SEND MESSAGE</button>
-                    </form>
-                </div>
-                
-                <div class="contact-info" data-aos="fade-left">
-                    <h3>Contact Information</h3>
-                    <div class="info-item">
-                        <strong>Address:</strong>
-                        <p>123 Main Street, Downtown, New York</p>
-                    </div>
-                    <div class="info-item">
-                        <strong>Hotline:</strong>
-                        <p>+1 (555) 123-4567</p>
-                    </div>
-                    <div class="info-item">
-                        <strong>Email:</strong>
-                        <p>info@powergym.com</p>
-                    </div>
-                    <div class="info-item">
-                        <strong>Hours:</strong>
-                        <p>24/7 - Every day of the week</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="map" data-aos="fade-up">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-            </div>
+        <div class="contact-copy" data-aos="fade-right">
+            <p class="section-kicker">Contacts</p>
+            <h2>Start your<br>fitness era.</h2>
+            <p>Leave your details and our team will help you choose the right training plan.</p>
+        </div>
+        <div class="contact-form" data-aos="fade-left">
+            <h3>Join Noalos</h3>
+            <form>
+                <label><span>Full name *</span><input type="text" name="name" placeholder="Your name" required></label>
+                <label><span>Phone *</span><input type="tel" name="phone" placeholder="Your phone number" required></label>
+                <label><span>Email</span><input type="email" name="email" placeholder="you@example.com"></label>
+                <button type="submit" class="submit-btn">Send request</button>
+            </form>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>POWER<span class="accent">GYM</span></h3>
-                    <p>Unleash your hidden strength</p>
-                </div>
-                
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#pricing">Plans</a></li>
-                        <li><a href="#trainers">Trainers</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-social">
-                    <h4>Follow Us</h4>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook">📘</a>
-                        <a href="#" aria-label="Instagram">📷</a>
-                        <a href="#" aria-label="YouTube">📺</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2026 PowerGym. All rights reserved.</p>
-            </div>
-        </div>
+        <a href="#top" class="nav-brand">Noalos</a>
+        <p>© 2026 Noalos. Fitness for everyone.</p>
     </footer>
 
-    <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="js/script.js"></script>
 </body>
